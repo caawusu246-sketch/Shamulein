@@ -1,78 +1,94 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000"><title>Frohe Weihnachten, Shamulein</title>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000">
+<title>Frohe Weihnachten, Shamulein</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff4ec}body{font-family:Georgia,serif}
-main{width:min(100%,560px);min-height:100svh;margin:auto;padding:28px 18px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff4ec}
+body{font-family:Georgia,serif}
+main{width:min(100%,560px);min-height:100svh;margin:auto;padding:28px 18px 38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .kicker{font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9aab8;margin-bottom:12px}
-h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:400;line-height:1.08;margin:0 0 8px}h1 em{color:#ed5b91;font-weight:400}
-.art{width:min(100%,440px);height:auto;display:block;overflow:visible}
-.tag{margin-top:8px;padding:13px 25px 12px;color:#f5dcca;border:1px solid #a17b5d;outline:1px solid #5b4031;outline-offset:3px;background:linear-gradient(135deg,#261315,#10090b)}
-.tag strong{display:block;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:400;font-style:italic;line-height:1.25}.tag span{display:block;margin-top:7px;color:#e8b6ad;font-size:1.08rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:400;line-height:1.08;margin:0 0 5px}h1 em{color:#ed5b91;font-weight:400}
+#flowerCanvas{width:min(100%,440px);height:auto;display:block;background:#000;touch-action:pan-y}
+.tag{margin-top:5px;padding:13px 25px 12px;color:#f5dcca;border:1px solid #a17b5d;outline:1px solid #5b4031;outline-offset:3px;background:linear-gradient(135deg,#261315,#10090b)}
+.tag strong{display:block;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:400;font-style:italic;line-height:1.25}
+.tag span{display:block;margin-top:7px;color:#e8b6ad;font-size:1.08rem}
 .message{font-size:1rem;line-height:1.65;color:#ddc9c8;margin:22px 0 0}.signature{font-style:italic;color:#e7a9b5;font-size:1.2rem;margin-top:6px}
 footer{font:9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#806c70;margin-top:24px}
-.petal{transform-box:fill-box;transform-origin:50% 100%;animation:unfurl 3.8s cubic-bezier(.2,.8,.2,1) both}
-.flower{transform-box:fill-box;transform-origin:50% 50%;animation:breeze 5.8s ease-in-out infinite alternate}
-.flower:nth-of-type(2){animation-delay:-1.6s}.flower:nth-of-type(3){animation-delay:-3.1s}
-@keyframes unfurl{0%{opacity:.15;transform:scale(.12,.08) rotate(-8deg)}65%{opacity:1;transform:scale(1.04,1.08) rotate(2deg)}100%{opacity:1;transform:scale(1,1) rotate(0)}}
-@keyframes breeze{from{transform:rotate(-1.3deg)}to{transform:rotate(1.5deg)}}
-@media(prefers-reduced-motion:reduce){.petal,.flower{animation:none}}
+@media(prefers-reduced-motion:reduce){#flowerCanvas{animation:none}}
 </style></head>
 <body><main>
 <div class="kicker">Ein Weihnachtsgruß von Herzen</div>
 <h1>Frohe Weihnachten,<br><em>Shamulein</em></h1>
-<svg class="art" viewBox="0 0 900 1160" role="img" aria-label="Drei handgezeichnete, animierte pinke Stargazer-Lilien mit goldenen Staubblättern">
-<defs>
-<radialGradient id="blackGlow"><stop stop-color="#160713"/><stop offset="1" stop-color="#000"/></radialGradient>
-<linearGradient id="petalFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7e123d"/><stop offset=".23" stop-color="#ed286f"/><stop offset=".52" stop-color="#ff5794"/><stop offset=".78" stop-color="#c91659"/><stop offset="1" stop-color="#5a0c32"/></linearGradient>
-<linearGradient id="petalLight" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffb0ca" stop-opacity=".85"/><stop offset=".32" stop-color="#ff5c9b" stop-opacity=".1"/><stop offset="1" stop-color="#560b30" stop-opacity=".4"/></linearGradient>
-<linearGradient id="vein" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd1df" stop-opacity="0"/><stop offset=".5" stop-color="#ffc0d6" stop-opacity=".8"/><stop offset="1" stop-color="#ffd1df" stop-opacity="0"/></linearGradient>
-<linearGradient id="stemGrad"><stop stop-color="#092b1b"/><stop offset=".45" stop-color="#3b8b4c"/><stop offset="1" stop-color="#102c1b"/></linearGradient>
-<linearGradient id="gold"><stop stop-color="#9c5a1d"/><stop offset=".5" stop-color="#ffe17a"/><stop offset="1" stop-color="#b66b26"/></linearGradient>
-<filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .14"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
-</defs>
-<rect width="900" height="1160" fill="url(#blackGlow)"/>
-<g fill="none" stroke="url(#stemGrad)" stroke-linecap="round">
-<path d="M450 1110 C432 850 455 560 450 250" stroke-width="17"/><path d="M445 1110 C420 830 438 560 440 270" stroke="#76a86a" stroke-opacity=".5" stroke-width="3"/>
-<path d="M250 1110 C290 870 310 620 330 430" stroke-width="14"/><path d="M650 1110 C615 860 600 610 575 500" stroke-width="14"/>
-</g>
-<g fill="#174b30" stroke="#4b8d5a" stroke-width="3">
-<path d="M440 860 C315 750 255 800 295 874 C347 908 398 892 440 860Z"/><path d="M452 925 C565 812 640 835 610 899 C555 946 500 945 452 925Z"/>
-<path d="M305 690 C210 610 154 646 189 704 C232 740 272 723 305 690Z"/><path d="M610 750 C708 665 764 702 730 758 C690 789 648 779 610 750Z"/>
-</g>
-<g class="flower" transform="translate(330 355) rotate(-10)">
-<g class="petal" style="animation-delay:.2s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g class="petal" style="transform:rotate(60deg);animation-delay:.35s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g class="petal" style="transform:rotate(120deg);animation-delay:.5s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g class="petal" style="transform:rotate(180deg);animation-delay:.65s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g class="petal" style="transform:rotate(240deg);animation-delay:.8s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g class="petal" style="transform:rotate(300deg);animation-delay:.95s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 -0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
-<g fill="none" stroke="#ffd0e1" stroke-width="2" opacity=".8"><path d="M0 0 Q-8 -110 -48 -218"/><path d="M0 0 Q55 -90 30 -228"/><path d="M0 0 Q-65 -35 -80 -165"/><path d="M0 0 Q65 -40 80 -155"/></g>
-<g fill="#7a1238" opacity=".85"><circle cx="-24" cy="-108" r="7"/><circle cx="18" cy="-147" r="6"/><circle cx="42" cy="-90" r="7"/><circle cx="-44" cy="-183" r="5"/><circle cx="5" cy="-215" r="5"/><circle cx="66" cy="-125" r="5"/><circle cx="-65" cy="-76" r="5"/></g>
-<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g>
-<g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19" transform="rotate(-25 -65 -165)"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19" transform="rotate(25 67 -153)"/></g>
-</g>
-<g class="flower" transform="translate(590 690) rotate(12) scale(1.18)">
-<g class="petal" style="animation-delay:1.2s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(60deg);animation-delay:1.35s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(120deg);animation-delay:1.5s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(180deg);animation-delay:1.65s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(240deg);animation-delay:1.8s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(300deg);animation-delay:1.95s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g><g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19"/></g>
-</g>
-<g class="flower" transform="translate(270 875) rotate(-20) scale(.83)">
-<g class="petal" style="animation-delay:2.1s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(60deg);animation-delay:2.25s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(120deg);animation-delay:2.4s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(180deg);animation-delay:2.55s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(240deg);animation-delay:2.7s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g class="petal" style="transform:rotate(300deg);animation-delay:2.85s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
-<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g><g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19"/></g>
-</g>
-<g fill="#f7b4cd" opacity=".7"><circle cx="120" cy="320" r="3"/><circle cx="760" cy="410" r="2"/><circle cx="720" cy="960" r="3"/><circle cx="140" cy="1010" r="2"/></g>
-</svg>
+<canvas id="flowerCanvas" width="736" height="1180" aria-label="Drei leuchtende, pinke Blumen mit feinen Lichtfäden und goldenen Staubblättern"></canvas>
 <div class="tag"><strong>Frohe Weihnachten,<br>Shamulein</strong><span>Love, Ronah ♡</span></div>
 <p class="message">Möge dein Weihnachtsfest voller Liebe, Licht und wunderschöner Momente sein.</p>
 <div class="signature">Von Herzen, Ronah ♡</div><footer>Mit Liebe gestaltet</footer>
-</main></body></html>
+</main>
+<script>
+(()=>{
+const c=document.getElementById('flowerCanvas'),ctx=c.getContext('2d');
+const W=736,H=1180,TAU=Math.PI*2;
+const flowers=[
+ {x:500,y:288,size:196,tilt:-.10,spin:-.025,swirl:4.57,delay:.2},
+ {x:207,y:556,size:180,tilt:-.42,spin:.023,swirl:6.27,delay:1.15},
+ {x:528,y:792,size:206,tilt:.08,spin:.002,swirl:1.69,delay:2.05}
+];
+const stems=[
+ [[300,1180],[292,920],[305,760],[350,630],[420,492],[455,340],[470,260],[496,305]],
+ [[262,1180],[262,920],[285,760],[318,650],[305,540],[245,420],[212,575]],
+ [[318,1180],[300,920],[318,745],[350,636],[400,558],[480,520],[525,800]]
+];
+const leaves=[
+ [[345,610],[318,680],[285,760],[276,806]],[[350,620],[300,540],[240,515],[158,522]],
+ [[330,800],[380,780],[420,730],[478,690]],[[275,880],[225,840],[175,855],[140,900]],
+ [[480,900],[535,850],[600,855],[640,900]]
+];
+let start=performance.now(),dpr=Math.min(devicePixelRatio||1,2);
+function fit(){const rect=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);c.width=736*dpr;c.height=1180*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(fit).observe(c);fit();
+function curve(points,t){let p=points,n=p.length-1,scaled=t*n,i=Math.min(n-1,Math.floor(scaled)),f=scaled-i;
+const a=p[Math.max(0,i-1)],b=p[i],d=p[i+1],e=p[Math.min(n,i+2)];
+return .5*((2*b[0])+(-a[0]+d[0])*f+(2*a[0]-5*b[0]+4*d[0]-e[0])*f*f+(-a[0]+3*b[0]-3*d[0]+e[0])*f*f*f)*1+
+.0}
+function pointAt(points,t){let p=points,n=p.length-1,s=t*n,i=Math.min(n-1,Math.floor(s)),f=s-i,a=p[Math.max(0,i-1)],b=p[i],d=p[i+1],e=p[Math.min(n,i+2)];
+return [.5*(2*b[0]+(-a[0]+d[0])*f+(2*a[0]-5*b[0]+4*d[0]-e[0])*f*f+(-a[0]+3*b[0]-3*d[0]+e[0])*f*f*f),.5*(2*b[1]+(-a[1]+d[1])*f+(2*a[1]-5*b[1]+4*d[1]-e[1])*f*f+(-a[1]+3*b[1]-3*d[1]+e[1])*f*f*f)]}
+function pathStroke(points,color,width,alpha=1,glow=0){ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore()}
+function leaf(points,width,time){const p=[];for(let i=0;i<=30;i++)p.push(pointAt(points,i/30));let tip=p[p.length-1],base=p[0];ctx.save();ctx.beginPath();ctx.moveTo(...base);for(let i=1;i<=30;i++){let q=p[i];ctx.lineTo(q[0],q[1])}for(let i=30;i>=0;i--){let q=p[i],prev=p[Math.max(0,i-1)],dx=q[0]-prev[0],dy=q[1]-prev[1],len=Math.hypot(dx,dy)||1;ctx.lineTo(q[0]-dy/len*width*Math.sin(Math.PI*i/30),q[1]+dx/len*width*Math.sin(Math.PI*i/30))}ctx.closePath();
+let g=ctx.createLinearGradient(base[0],base[1],tip[0],tip[1]);g.addColorStop(0,'#0b261a');g.addColorStop(.48,'#235b36');g.addColorStop(1,'#78996a');ctx.fillStyle=g;ctx.shadowColor='#327e4b';ctx.shadowBlur=15;ctx.fill();ctx.shadowBlur=0;pathStroke(p,'#85a77b',1.2,.65);ctx.restore()}
+function drawStem(points,time,progress){let pts=[];for(let i=0;i<=50;i++)pts.push(pointAt(points,i/50));let visible=Math.max(2,Math.floor(pts.length*progress));pathStroke(pts.slice(0,visible),'#17452b',10,.9,8);pathStroke(pts.slice(0,visible),'#6b9b60',2,.65,5)}
+function petalShape(len,w,angle,open,phase,layer,time){ctx.save();ctx.rotate(angle);ctx.scale(open,open);
+let wobble=Math.sin(time*.7+phase)*.018,ruffle=.05*Math.sin(phase*3+time*.4);
+ctx.beginPath();ctx.moveTo(0,0);
+ctx.bezierCurveTo(-w*(.8+ruffle),-len*.18,-w*(1.15+ruffle),-len*.62,-w*.46,-len*.9);
+ctx.bezierCurveTo(-w*.2,-len*1.14,w*.23,-len*1.08,w*.43,-len*.89);
+ctx.bezierCurveTo(w*1.18,-len*.62,w*.82,-len*.18,0,0);ctx.closePath();
+let g=ctx.createLinearGradient(-w*.7,-len*.9,w*.65,0);g.addColorStop(0,'#4a0c2e');g.addColorStop(.2,'#9b174e');g.addColorStop(.48,'#ed4b88');g.addColorStop(.72,'#fa83ac');g.addColorStop(1,'#75123f');ctx.fillStyle=g;ctx.shadowColor='#ef4c91';ctx.shadowBlur=17;ctx.fill();ctx.shadowBlur=0;
+let shine=ctx.createLinearGradient(-w*.3,-len*.8,w*.3,0);shine.addColorStop(0,'rgba(255,215,230,.38)');shine.addColorStop(.4,'rgba(255,160,196,.08)');shine.addColorStop(1,'rgba(50,0,25,.2)');ctx.fillStyle=shine;ctx.fill();
+ctx.strokeStyle='rgba(255,190,218,.82)';ctx.lineWidth=1.5;ctx.stroke();
+// Silk-like fine filaments across each petal; this is the defining source-code aesthetic.
+for(let strand=0;strand<34;strand++){let v=(strand/33-.5)*2,edge=Math.abs(v),alpha=(.08+.28*(1-edge))*(.4+.6*Math.sin(strand*12.7+phase)**2);ctx.beginPath();ctx.moveTo(v*w*.09,-len*.05);ctx.bezierCurveTo(v*w*.55+wobble*len,-len*.3,v*w*.95,-len*(.58+ruffle),v*w*(.55+edge*.35),-len*(.84-edge*.05));ctx.strokeStyle=strand%6===0?'rgba(255,222,235,'+alpha+')':'rgba(255,158,196,'+alpha+')';ctx.lineWidth=strand%7===0?1.5:.65;ctx.stroke()}
+for(let k=0;k<12;k++){let q=(k*17+phase*29)%1,x=(Math.sin(k*23+phase)*.6)*w*(.2+.6*q),y=-len*(.18+.68*q);ctx.fillStyle='rgba(89,9,47,.55)';ctx.beginPath();ctx.ellipse(x,y,2.1,4,Math.sin(k)*.7,0,TAU);ctx.fill()}
+ctx.restore()}
+function drawFlower(f,time){let age=Math.max(0,Math.min(1,(time-f.delay)/3.4)),open=.05+.95*(age*age*(3-2*age)),wind=Math.sin(time*.65+f.delay)*.035;
+ctx.save();ctx.translate(f.x+Math.sin(time*.42+f.delay)*3,f.y);ctx.rotate(f.spin+wind);ctx.scale(f.size/196,f.size/196);
+const layers=[{r:1,n:6,len:190,w:72},{r:.84,n:6,len:162,w:66},{r:.66,n:7,len:130,w:54},{r:.48,n:7,len:100,w:42},{r:.29,n:6,len:68,w:31}];
+layers.forEach((L,li)=>{for(let j=0;j<L.n;j++){let a=TAU*j/L.n+(li%2)*.31+Math.sin(time*.32+j+li)*.018;ctx.save();ctx.rotate(a);petalShape(L.len,L.w,0,open,L.r*10+j*1.7+li,time,li);ctx.restore()}});
+// fine luminous curling fibers beyond the petal tips
+ctx.save();ctx.globalCompositeOperation='screen';for(let n=0;n<38;n++){let a=TAU*n/38+time*.018,r=160+12*Math.sin(n*2.7+time);ctx.beginPath();ctx.moveTo(Math.cos(a)*r*.72,Math.sin(a)*r*.72);ctx.bezierCurveTo(Math.cos(a+.18)*r*.9,Math.sin(a+.18)*r*.9,Math.cos(a-.12)*(r+25),Math.sin(a-.12)*(r+25),Math.cos(a+.35)*(r+33),Math.sin(a+.35)*(r+33));ctx.strokeStyle='rgba(255,190,222,'+(.08+.18*Math.sin(n*7.2)**2)+')';ctx.lineWidth=.9;ctx.shadowColor='#ff91c1';ctx.shadowBlur=6;ctx.stroke()}ctx.restore();
+// central green throat and golden stamens
+let throat=ctx.createRadialGradient(0,-12,2,0,-12,48);throat.addColorStop(0,'#f3d16a');throat.addColorStop(.32,'#d7a64e');throat.addColorStop(.7,'#a72c54');throat.addColorStop(1,'rgba(90,8,43,0)');ctx.fillStyle=throat;ctx.beginPath();ctx.ellipse(0,-12,35,48,0,0,TAU);ctx.fill();
+for(let j=0;j<7;j++){let a=-Math.PI*.82+j*Math.PI*.24,reach=85+(j%3)*15,sway=Math.sin(time*.8+j+f.delay)*4,ex=Math.cos(a)*reach+sway,ey=-24+Math.sin(a)*reach*.78;pathStroke([[0,-16],[ex*.35,ey*.45-8],[ex,ey]],'#e3c04b',2.4,.95,9);ctx.save();ctx.translate(ex,ey);ctx.rotate(a);let g=ctx.createRadialGradient(-3,-4,1,0,0,12);g.addColorStop(0,'#fff0a0');g.addColorStop(.5,'#e6a43b');g.addColorStop(1,'#8e4a20');ctx.fillStyle=g;ctx.shadowColor='#ffc75b';ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(0,0,7,13,0,0,TAU);ctx.fill();ctx.restore()}
+ctx.restore()}
+function sparkle(x,y,r,a){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='#ffe5f1';ctx.shadowColor='#ff9ec8';ctx.shadowBlur=13;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,1.5,0,TAU);ctx.fill();ctx.restore()}
+function frame(now){let time=(now-start)/1000;ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(380,550,40,380,550,600);bg.addColorStop(0,'#100610');bg.addColorStop(1,'#000');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+// Growth sequence: stems first, then leaves, then flower heads unfurl.
+let grow=Math.min(1,time/2.5);stems.forEach((s,i)=>drawStem(s,time,Math.max(.02,Math.min(1,(time-i*.25)/2.3))));
+leaves.forEach((l,i)=>{let p=Math.max(0,Math.min(1,(time-1.3-i*.18)/1.4));if(p>0){ctx.save();ctx.globalAlpha=p;leaf(l,18+i%2*5,time);ctx.restore()}});
+flowers.forEach(f=>drawFlower(f,time));
+// floating pinpoints of warm light
+for(let i=0;i<58;i++){let x=(i*127.3+Math.sin(time*.27+i*1.7)*24+736)%736,y=(i*193.7-time*(8+(i%4)*2))%1180;if(y<0)y+=1180;let pulse=.22+.45*(.5+.5*Math.sin(time*1.5+i*2.1));if(i%3===0)sparkle(x,y,2+(i%4),pulse)}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script></body></html>
