@@ -2,34 +2,41 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#090607">
 <title>Frohe Weihnachten, Shamulein</title>
 <style>
-*{box-sizing:border-box}html{background:#000}body{margin:0;min-height:100vh;background:#000;color:#fff4e8;font-family:Georgia,serif;display:flex;justify-content:center;text-align:center}
-main{width:min(100%,680px);min-height:100svh;padding:34px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d8b879;margin-bottom:12px}
-h1{font-size:clamp(2rem,7vw,3.8rem);font-weight:400;line-height:1.04;margin:0 0 22px;color:#f8e9dc}
-h1 em{color:#d99aaa;font-weight:400}
-.frame{width:min(100%,440px);aspect-ratio:9/16;background:#000;overflow:hidden;box-shadow:0 0 55px #6c243c35;border:1px solid #6b4a3c;border-radius:3px}
-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.caption{margin:22px 0 0;color:#e9d8c8;font-size:clamp(1rem,3vw,1.2rem);line-height:1.6}
-.signature{color:#d9b879;font-style:italic;font-size:1.3rem;margin-top:8px}
-footer{margin-top:24px;color:#7e6a66;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-@media(min-height:900px){main{padding-top:45px;padding-bottom:45px}.frame{width:min(100%,480px)}}
-@media(prefers-reduced-motion:reduce){video{animation:none}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090607;color:#fff4ec}
+body{font-family:Georgia,serif;overflow-x:hidden}
+main{min-height:100svh;width:min(100%,620px);margin:auto;padding:34px 16px 42px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d9b8a9;margin-bottom:14px}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:400;line-height:1.08;margin:0 0 22px}
+h1 em{color:#e6a8b7;font-weight:400}
+.photo{position:relative;width:min(100%,430px);aspect-ratio:860/1529;overflow:hidden;background:#171012;box-shadow:0 18px 70px #000;border:1px solid #6c4b4c}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;animation:slowDrift 18s ease-in-out infinite alternate;transform-origin:50% 45%}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,#14090b35 100%),linear-gradient(115deg,transparent 35%,#fff5 50%,transparent 64%);background-size:100% 100%,240% 100%;background-position:0 0,-160% 0;animation:softGlint 9s ease-in-out infinite}
+.glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px #f4c8d11c}
+@keyframes slowDrift{0%{transform:scale(1.015) translate3d(-.4%,.2%,0)}50%{transform:scale(1.065) translate3d(.35%,-.35%,0)}100%{transform:scale(1.035) translate3d(-.2%,.2%,0)}}
+@keyframes softGlint{0%,20%{background-position:0 0,-160% 0}75%,100%{background-position:0 0,160% 0}}
+.dedication{margin:24px 0 0;padding:17px 26px 15px;border:1px solid #c9a477;outline:1px solid #76533e;outline-offset:4px;background:linear-gradient(135deg,#fff1df,#f0d9c8);color:#773b48;box-shadow:0 12px 35px #0009;transform:rotate(-1deg)}
+.dedication strong{display:block;font-size:clamp(1.45rem,5vw,2rem);font-weight:400;font-style:italic;line-height:1.25}
+.dedication span{display:block;font-size:1.08rem;margin-top:8px}
+.message{font-size:1rem;line-height:1.65;color:#e4d3d0;margin:25px 0 0}
+.signature{color:#e3b7a4;font-style:italic;font-size:1.25rem;margin-top:7px}
+footer{font:9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8f7775;margin-top:28px}
+@media(prefers-reduced-motion:reduce){.photo img,.photo:after{animation:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="eyebrow">Ein Weihnachtsgruß von Herzen</div>
+<div class="kicker">Ein Weihnachtsgruß von Herzen</div>
 <h1>Frohe Weihnachten,<br><em>Shamulein</em></h1>
-<div class="frame">
-<video autoplay muted playsinline preload="auto" aria-label="Animierter Weihnachtsblumenstrauß">
-<source src="https://d8j0ntlcm91z4.cloudfront.net/user_3NjIQR6THUtIcKlekHFjZHfoNq9/hf_20261225_105918_142b43ac-70d5-465f-bc57-866edfc971de.mp4" type="video/mp4">
-</video>
+<div class="photo">
+<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NjIQR6THUtIcKlekHFjZHfoNq9/a64e1aee-1752-4a7a-8117-c18fdfe3403d.jpg" alt="Rosa Lilien und Rosen in einem eleganten rosafarbenen Blumenstrauß">
+<div class="glow"></div>
 </div>
-<p class="caption">Ein kleines Weihnachtsgeschenk nur für dich.</p>
-<div class="signature">Love, Ronah ♡</div>
+<div class="dedication"><strong>Frohe Weihnachten,<br>Shamulein</strong><span>Love, Ronah ♡</span></div>
+<p class="message">Ich wünsche dir ein wunderschönes Weihnachtsfest voller Liebe, Freude und unvergesslicher Momente.</p>
+<div class="signature">Von Herzen, Ronah ♡</div>
 <footer>Mit Liebe gestaltet</footer>
 </main>
 </body>
