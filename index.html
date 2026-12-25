@@ -1,34 +1,78 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000"><title>Frohe Weihnachten, Shamulein</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000"><title>Frohe Weihnachten, Shamulein</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff4ec}
-body{font-family:Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff4ec}body{font-family:Georgia,serif}
 main{width:min(100%,560px);min-height:100svh;margin:auto;padding:28px 18px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .kicker{font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9aab8;margin-bottom:12px}
-h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:400;line-height:1.08;margin:0 0 18px}
-h1 em{color:#ed5b91;font-weight:400}
-.frame{width:min(100%,420px);aspect-ratio:512/690;background:#000;overflow:hidden}
-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.tag{margin-top:18px;padding:13px 25px 12px;color:#f5dcca;border:1px solid #a17b5d;outline:1px solid #5b4031;outline-offset:3px;background:linear-gradient(135deg,#261315,#10090b)}
-.tag strong{display:block;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:400;font-style:italic;line-height:1.25}
-.tag span{display:block;margin-top:7px;color:#e8b6ad;font-size:1.08rem}
-.message{font-size:1rem;line-height:1.65;color:#ddc9c8;margin:22px 0 0}
-.signature{font-style:italic;color:#e7a9b5;font-size:1.2rem;margin-top:6px}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:400;line-height:1.08;margin:0 0 8px}h1 em{color:#ed5b91;font-weight:400}
+.art{width:min(100%,440px);height:auto;display:block;overflow:visible}
+.tag{margin-top:8px;padding:13px 25px 12px;color:#f5dcca;border:1px solid #a17b5d;outline:1px solid #5b4031;outline-offset:3px;background:linear-gradient(135deg,#261315,#10090b)}
+.tag strong{display:block;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:400;font-style:italic;line-height:1.25}.tag span{display:block;margin-top:7px;color:#e8b6ad;font-size:1.08rem}
+.message{font-size:1rem;line-height:1.65;color:#ddc9c8;margin:22px 0 0}.signature{font-style:italic;color:#e7a9b5;font-size:1.2rem;margin-top:6px}
 footer{font:9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#806c70;margin-top:24px}
+.petal{transform-box:fill-box;transform-origin:50% 100%;animation:unfurl 3.8s cubic-bezier(.2,.8,.2,1) both}
+.flower{transform-box:fill-box;transform-origin:50% 50%;animation:breeze 5.8s ease-in-out infinite alternate}
+.flower:nth-of-type(2){animation-delay:-1.6s}.flower:nth-of-type(3){animation-delay:-3.1s}
+@keyframes unfurl{0%{opacity:.15;transform:scale(.12,.08) rotate(-8deg)}65%{opacity:1;transform:scale(1.04,1.08) rotate(2deg)}100%{opacity:1;transform:scale(1,1) rotate(0)}}
+@keyframes breeze{from{transform:rotate(-1.3deg)}to{transform:rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.petal,.flower{animation:none}}
 </style></head>
 <body><main>
 <div class="kicker">Ein Weihnachtsgruß von Herzen</div>
 <h1>Frohe Weihnachten,<br><em>Shamulein</em></h1>
-<div class="frame">
-<video autoplay muted loop playsinline controls preload="auto" aria-label="Lilien-Animation">
-<source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NjIQR6THUtIcKlekHFjZHfoNq9/f16e2f74-283b-408e-8e68-37409e99f923.mp4" type="video/mp4">
-</video>
-</div>
+<svg class="art" viewBox="0 0 900 1160" role="img" aria-label="Drei handgezeichnete, animierte pinke Stargazer-Lilien mit goldenen Staubblättern">
+<defs>
+<radialGradient id="blackGlow"><stop stop-color="#160713"/><stop offset="1" stop-color="#000"/></radialGradient>
+<linearGradient id="petalFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7e123d"/><stop offset=".23" stop-color="#ed286f"/><stop offset=".52" stop-color="#ff5794"/><stop offset=".78" stop-color="#c91659"/><stop offset="1" stop-color="#5a0c32"/></linearGradient>
+<linearGradient id="petalLight" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffb0ca" stop-opacity=".85"/><stop offset=".32" stop-color="#ff5c9b" stop-opacity=".1"/><stop offset="1" stop-color="#560b30" stop-opacity=".4"/></linearGradient>
+<linearGradient id="vein" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd1df" stop-opacity="0"/><stop offset=".5" stop-color="#ffc0d6" stop-opacity=".8"/><stop offset="1" stop-color="#ffd1df" stop-opacity="0"/></linearGradient>
+<linearGradient id="stemGrad"><stop stop-color="#092b1b"/><stop offset=".45" stop-color="#3b8b4c"/><stop offset="1" stop-color="#102c1b"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#9c5a1d"/><stop offset=".5" stop-color="#ffe17a"/><stop offset="1" stop-color="#b66b26"/></linearGradient>
+<filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .14"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+</defs>
+<rect width="900" height="1160" fill="url(#blackGlow)"/>
+<g fill="none" stroke="url(#stemGrad)" stroke-linecap="round">
+<path d="M450 1110 C432 850 455 560 450 250" stroke-width="17"/><path d="M445 1110 C420 830 438 560 440 270" stroke="#76a86a" stroke-opacity=".5" stroke-width="3"/>
+<path d="M250 1110 C290 870 310 620 330 430" stroke-width="14"/><path d="M650 1110 C615 860 600 610 575 500" stroke-width="14"/>
+</g>
+<g fill="#174b30" stroke="#4b8d5a" stroke-width="3">
+<path d="M440 860 C315 750 255 800 295 874 C347 908 398 892 440 860Z"/><path d="M452 925 C565 812 640 835 610 899 C555 946 500 945 452 925Z"/>
+<path d="M305 690 C210 610 154 646 189 704 C232 740 272 723 305 690Z"/><path d="M610 750 C708 665 764 702 730 758 C690 789 648 779 610 750Z"/>
+</g>
+<g class="flower" transform="translate(330 355) rotate(-10)">
+<g class="petal" style="animation-delay:.2s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g class="petal" style="transform:rotate(60deg);animation-delay:.35s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g class="petal" style="transform:rotate(120deg);animation-delay:.5s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g class="petal" style="transform:rotate(180deg);animation-delay:.65s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g class="petal" style="transform:rotate(240deg);animation-delay:.8s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g class="petal" style="transform:rotate(300deg);animation-delay:.95s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/><path d="M0 0 C-12 -90 -9 -174 -0 -251" stroke="url(#vein)" stroke-width="7" fill="none"/></g>
+<g fill="none" stroke="#ffd0e1" stroke-width="2" opacity=".8"><path d="M0 0 Q-8 -110 -48 -218"/><path d="M0 0 Q55 -90 30 -228"/><path d="M0 0 Q-65 -35 -80 -165"/><path d="M0 0 Q65 -40 80 -155"/></g>
+<g fill="#7a1238" opacity=".85"><circle cx="-24" cy="-108" r="7"/><circle cx="18" cy="-147" r="6"/><circle cx="42" cy="-90" r="7"/><circle cx="-44" cy="-183" r="5"/><circle cx="5" cy="-215" r="5"/><circle cx="66" cy="-125" r="5"/><circle cx="-65" cy="-76" r="5"/></g>
+<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g>
+<g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19" transform="rotate(-25 -65 -165)"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19" transform="rotate(25 67 -153)"/></g>
+</g>
+<g class="flower" transform="translate(590 690) rotate(12) scale(1.18)">
+<g class="petal" style="animation-delay:1.2s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(60deg);animation-delay:1.35s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(120deg);animation-delay:1.5s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(180deg);animation-delay:1.65s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(240deg);animation-delay:1.8s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(300deg);animation-delay:1.95s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g><g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19"/></g>
+</g>
+<g class="flower" transform="translate(270 875) rotate(-20) scale(.83)">
+<g class="petal" style="animation-delay:2.1s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(60deg);animation-delay:2.25s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(120deg);animation-delay:2.4s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(180deg);animation-delay:2.55s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(240deg);animation-delay:2.7s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g class="petal" style="transform:rotate(300deg);animation-delay:2.85s"><path d="M0 12 C-72 -52 -105 -170 -47 -244 C-22 -277 19 -275 43 -239 C92 -168 65 -54 0 12Z" fill="url(#petalFill)" stroke="#ff9abb" stroke-width="5" filter="url(#grain)"/></g>
+<g stroke="url(#gold)" stroke-width="8" fill="none" filter="url(#softGlow)"><path d="M0 8 Q-8 -75 -65 -165"/><path d="M0 8 Q-4 -92 -20 -185"/><path d="M0 8 Q12 -85 26 -177"/><path d="M0 8 Q35 -75 67 -153"/></g><g fill="#e9a43c" stroke="#ffe18b" stroke-width="3"><ellipse cx="-65" cy="-165" rx="12" ry="19"/><ellipse cx="-20" cy="-185" rx="12" ry="19"/><ellipse cx="26" cy="-177" rx="12" ry="19"/><ellipse cx="67" cy="-153" rx="12" ry="19"/></g>
+</g>
+<g fill="#f7b4cd" opacity=".7"><circle cx="120" cy="320" r="3"/><circle cx="760" cy="410" r="2"/><circle cx="720" cy="960" r="3"/><circle cx="140" cy="1010" r="2"/></g>
+</svg>
 <div class="tag"><strong>Frohe Weihnachten,<br>Shamulein</strong><span>Love, Ronah ♡</span></div>
 <p class="message">Möge dein Weihnachtsfest voller Liebe, Licht und wunderschöner Momente sein.</p>
-<div class="signature">Von Herzen, Ronah ♡</div>
-<footer>Mit Liebe gestaltet</footer>
+<div class="signature">Von Herzen, Ronah ♡</div><footer>Mit Liebe gestaltet</footer>
 </main></body></html>
