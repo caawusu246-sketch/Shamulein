@@ -1,43 +1,57 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090607">
-<title>Frohe Weihnachten, Shamulein</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000"><title>Frohe Weihnachten, Shamulein</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090607;color:#fff4ec}
-body{font-family:Georgia,serif;overflow-x:hidden}
-main{min-height:100svh;width:min(100%,620px);margin:auto;padding:34px 16px 42px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
-.kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d9b8a9;margin-bottom:14px}
-h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:400;line-height:1.08;margin:0 0 22px}
-h1 em{color:#e6a8b7;font-weight:400}
-.photo{position:relative;width:min(100%,430px);aspect-ratio:860/1529;overflow:hidden;background:#171012;box-shadow:0 18px 70px #000;border:1px solid #6c4b4c}
-.photo img{width:100%;height:100%;display:block;object-fit:cover;animation:slowDrift 18s ease-in-out infinite alternate;transform-origin:50% 45%}
-.photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,#14090b35 100%),linear-gradient(115deg,transparent 35%,#fff5 50%,transparent 64%);background-size:100% 100%,240% 100%;background-position:0 0,-160% 0;animation:softGlint 9s ease-in-out infinite}
-.glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px #f4c8d11c}
-@keyframes slowDrift{0%{transform:scale(1.015) translate3d(-.4%,.2%,0)}50%{transform:scale(1.065) translate3d(.35%,-.35%,0)}100%{transform:scale(1.035) translate3d(-.2%,.2%,0)}}
-@keyframes softGlint{0%,20%{background-position:0 0,-160% 0}75%,100%{background-position:0 0,160% 0}}
-.dedication{margin:24px 0 0;padding:17px 26px 15px;border:1px solid #c9a477;outline:1px solid #76533e;outline-offset:4px;background:linear-gradient(135deg,#fff1df,#f0d9c8);color:#773b48;box-shadow:0 12px 35px #0009;transform:rotate(-1deg)}
-.dedication strong{display:block;font-size:clamp(1.45rem,5vw,2rem);font-weight:400;font-style:italic;line-height:1.25}
-.dedication span{display:block;font-size:1.08rem;margin-top:8px}
-.message{font-size:1rem;line-height:1.65;color:#e4d3d0;margin:25px 0 0}
-.signature{color:#e3b7a4;font-style:italic;font-size:1.25rem;margin-top:7px}
-footer{font:9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8f7775;margin-top:28px}
-@media(prefers-reduced-motion:reduce){.photo img,.photo:after{animation:none}}
-</style>
-</head>
-<body>
-<main>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff4ed}body{font-family:Georgia,serif}
+main{width:min(100%,560px);min-height:100svh;margin:auto;padding:30px 18px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d6a5b1;margin-bottom:12px}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:400;line-height:1.08;margin:0 0 18px}h1 em{color:#f05a91;font-weight:400}
+.stage{width:min(100%,420px);aspect-ratio:9/16;position:relative;background:#000;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.tag{margin-top:17px;padding:13px 26px 12px;color:#f5dcca;border:1px solid #9c7658;outline:1px solid #59402e;outline-offset:3px;background:linear-gradient(135deg,#211214,#100a0c)}
+.tag strong{display:block;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:400;font-style:italic;line-height:1.25}
+.tag span{display:block;margin-top:6px;color:#e8b6ad;font-size:1.05rem}
+.message{font-size:1rem;line-height:1.65;color:#d9c6c6;margin:20px 0 0}.sign{font-style:italic;color:#e7a9b5;font-size:1.2rem;margin-top:6px}
+footer{font:9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#806c70;margin-top:23px}
+</style></head>
+<body><main>
 <div class="kicker">Ein Weihnachtsgruß von Herzen</div>
 <h1>Frohe Weihnachten,<br><em>Shamulein</em></h1>
-<div class="photo">
-<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NjIQR6THUtIcKlekHFjZHfoNq9/a64e1aee-1752-4a7a-8117-c18fdfe3403d.jpg" alt="Rosa Lilien und Rosen in einem eleganten rosafarbenen Blumenstrauß">
-<div class="glow"></div>
-</div>
-<div class="dedication"><strong>Frohe Weihnachten,<br>Shamulein</strong><span>Love, Ronah ♡</span></div>
-<p class="message">Ich wünsche dir ein wunderschönes Weihnachtsfest voller Liebe, Freude und unvergesslicher Momente.</p>
-<div class="signature">Von Herzen, Ronah ♡</div>
-<footer>Mit Liebe gestaltet</footer>
+<div class="stage"><canvas id="flowerArt" aria-label="Animierte leuchtend pinke Lilien auf schwarzem Hintergrund"></canvas></div>
+<div class="tag"><strong>Frohe Weihnachten,<br>Shamulein</strong><span>Love, Ronah ♡</span></div>
+<p class="message">Möge dein Weihnachtsfest voller Liebe, Licht und wunderschöner Momente sein.</p>
+<div class="sign">Von Herzen, Ronah ♡</div><footer>Mit Liebe gestaltet</footer>
 </main>
-</body>
-</html>
+<script>
+(()=>{
+const canvas=document.getElementById('flowerArt'),ctx=canvas.getContext('2d');
+let w=900,h=1600,dpr=1,t0=performance.now();
+function resize(){const box=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=900;h=1600;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+const flowers=[{x:340,y:440,s:1.03,rot:-.25,delay:0},{x:590,y:790,s:1.22,rot:.25,delay:1.1},{x:270,y:1110,s:.9,rot:-.42,delay:2.1}];
+function glow(x,y,r,color,a){ctx.save();ctx.globalAlpha=a;ctx.shadowColor=color;ctx.shadowBlur=r;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill();ctx.restore()}
+function stem(x,y,lean,time){ctx.save();ctx.lineCap='round';ctx.lineWidth=12;ctx.strokeStyle='#174b31';ctx.shadowColor='#36a85b';ctx.shadowBlur=22;ctx.beginPath();ctx.moveTo(x,1580);ctx.bezierCurveTo(x+lean*.2,1300,x+lean,900,x+lean*.7,y);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#72a66b';ctx.shadowBlur=7;ctx.stroke();ctx.restore();
+for(let j=0;j<2;j++){let yy=1250-j*250,xx=x+lean*(1-(yy/1580));ctx.save();ctx.translate(xx,yy);ctx.rotate((j===0?-.55:.62)+Math.sin(time*.7+j)*.04);ctx.fillStyle='#174b35';ctx.shadowColor='#36a85b';ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-115,-95,-155,-30);ctx.quadraticCurveTo(-95,30,0,0);ctx.fill();ctx.strokeStyle='#57976a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-75,-35,-145,-30);ctx.stroke();ctx.restore()}}
+function petalPath(len,width){ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-width*.95,-len*.25,-width*.88,-len*.78,0,-len);ctx.bezierCurveTo(width*.92,-len*.83,width*1.08,-len*.25,0,0);ctx.closePath()}
+function drawPetal(len,width,angle,open,phase){ctx.save();ctx.rotate(angle);ctx.scale(open,open);let g=ctx.createLinearGradient(-width*.5,-len, width*.6,0);g.addColorStop(0,'#8f164a');g.addColorStop(.28,'#f32979');g.addColorStop(.62,'#d91665');g.addColorStop(1,'#651238');ctx.fillStyle=g;ctx.shadowColor='#f52d83';ctx.shadowBlur=26;petalPath(len,width);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ff8db8';ctx.lineWidth=3;ctx.stroke();
+ctx.save();ctx.globalAlpha=.72;for(let i=0;i<155;i++){let q=(i*37.17+phase*13)%1,side=((i*19.7)%2?1:-1),yy=-len*q,spread=width*(.05+.8*Math.sin(q*Math.PI));let xx=side*spread*((i%7)/7+.18);ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+side*(4+((i*11)%13)),yy-5,xx+side*(9+((i*17)%19)),yy-13-((i*23)%24));ctx.strokeStyle=i%4?'#ff8ab8':'#fff0f2';ctx.lineWidth=i%5===0?2:1;ctx.globalAlpha=.22+(i%6)*.07;ctx.stroke()}ctx.restore();
+ctx.restore()}
+function lily(f,time){let age=Math.max(0,Math.min(1,(time-f.delay)/3.2)),bloom=.18+.82*(age*age*(3-2*age)),sway=Math.sin(time*.75+f.delay)*.035;
+ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot+sway);ctx.scale(f.s,f.s);
+for(let p=0;p<6;p++){let a=p*Math.PI/3+Math.sin(time*.45+p)*.025;drawPetal(225+(p%2)*30,82,a,bloom, p+f.delay)}
+// central trumpet and speckles
+ctx.save();ctx.globalAlpha=bloom;for(let i=0;i<42;i++){let a=i*2.399,r=24+(i%9)*6,x=Math.cos(a)*r,y=-100+Math.sin(a)*r;glow(x,y,8,'#ffb4c7',.18);ctx.fillStyle='#7b0e38';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}ctx.restore();
+// stamens emerge and sway
+for(let j=0;j<6;j++){let a=j*Math.PI/3+.15,ex=Math.cos(a)*75,ey=-165+Math.sin(a)*48;ctx.save();ctx.globalAlpha=bloom;ctx.strokeStyle='#e7d34e';ctx.lineWidth=7;ctx.shadowColor='#f6d84e';ctx.shadowBlur=14;ctx.beginPath();ctx.moveTo(0,-38);ctx.quadraticCurveTo(ex*.4,-125,ex,ey);ctx.stroke();ctx.fillStyle='#e5a044';ctx.shadowColor='#ffad45';ctx.beginPath();ctx.ellipse(ex,ey,13,22,a,0,Math.PI*2);ctx.fill();ctx.restore()}
+ctx.restore()}
+function bud(x,y,scale,phase){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(-.12);ctx.fillStyle='#a6a84b';ctx.shadowColor='#a4bb51';ctx.shadowBlur=22;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-65,-65,-43,-185,0,-210);ctx.bezierCurveTo(55,-180,70,-65,0,0);ctx.fill();ctx.strokeStyle='#d5d87b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(0,-194);ctx.stroke();ctx.restore()}
+function frame(now){let time=(now-t0)/1000;ctx.clearRect(0,0,w,h);let bg=ctx.createRadialGradient(450,750,50,450,750,850);bg.addColorStop(0,'#09030a');bg.addColorStop(1,'#000');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ctx.save();ctx.strokeStyle='#1b5736';ctx.lineWidth=15;ctx.shadowColor='#2e9a4f';ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(445,1600);ctx.bezierCurveTo(460,1250,440,900,450,600);ctx.stroke();ctx.restore();
+stem(330,440,-90,time);stem(590,780,95,time);stem(260,1110,-80,time);
+bud(445,330,.7,time);bud(700,675,.42,time);
+flowers.forEach(f=>lily(f,time));
+// drifting fine luminous pollen
+for(let i=0;i<30;i++){let x=(i*137+Math.sin(time*.45+i)*32+900)%900,y=(i*223-time*17)%1600;if(y<0)y+=1600;glow(x,y,8,'#ffd3e4',.16+(.12*Math.sin(time+i)))}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script></body></html>
